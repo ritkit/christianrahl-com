@@ -64,5 +64,5 @@ export interface LabFeed {
   };
 }
 
-export const CATEGORIES = ["Media", "Games", "Personal files", "Virtual machines", "Other"] as const;
+export const CATEGORIES = ["Media", "Personal files", "Virtual machines", "Other"] as const;
 export type Category = (typeof CATEGORIES)[number];

@@ -4,6 +4,7 @@
 import type { LabFeed, Status } from "../lab/types";
 import { ago, bytes, categoryClass, duration, level, num, pct } from "../lab/format";
 import { project } from "../lab/world-constants";
+import { NODE_ABOUT } from "../lab/nodes";
 
 const FEED = "/lab/data.json";
 const RELOAD_MS = 30_000;
@@ -193,11 +194,14 @@ function hosting(f: LabFeed) {
       const h = document.createElement("h3");
       h.className = "font-bold";
       h.textContent = n.name;
+      const about = document.createElement("p");
+      about.className = "text-xs text-gray-600 dark:text-gray-400";
+      about.textContent = NODE_ABOUT[n.name] ?? "";
       const used = n.storage.groups.reduce((s, g) => s + g.bytes, 0);
       const cap = document.createElement("p");
       cap.className = "text-xs text-center text-gray-600 dark:text-gray-400";
       cap.textContent = n.storage.free_bytes == null && !used ? "No storage data" : `${bytes(used)} used · ${bytes(n.storage.free_bytes)} free`;
-      card.append(h, meter("CPU", n.cpu), meter("Memory", n.mem), donut(n.storage.groups, n.storage.free_bytes), cap);
+      card.append(h, about, meter("CPU", n.cpu), meter("Memory", n.mem), donut(n.storage.groups, n.storage.free_bytes), cap);
       return card;
     }),
   );

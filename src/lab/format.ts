@@ -4,7 +4,6 @@
 export function categoryClass(name: string): string {
   const map: Record<string, string> = {
     Media: "lab-c-media",
-    Games: "lab-c-games",
     "Personal files": "lab-c-personal",
     "Virtual machines": "lab-c-vms",
     Other: "lab-c-other",
