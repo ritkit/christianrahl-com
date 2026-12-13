@@ -26,5 +26,15 @@ const blog = defineCollection({
 })
 
 
-export const collections = { blog }
+// /lab: one card per server in "Hosting environment" (public text: hardware and role only)
+const labnodes = defineCollection({
+    loader: glob({ pattern: '*.yaml', base: './src/content/labnodes' }),
+    schema: z.object({
+        name: z.string(),   // must match the node name in the lab feed, e.g. "Node 1"
+        order: z.number(),
+        about: z.string(),
+    }),
+})
+
+export const collections = { blog, labnodes }
 

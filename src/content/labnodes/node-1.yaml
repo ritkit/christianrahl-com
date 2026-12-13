@@ -1,0 +1,7 @@
+# /lab Hosting environment card. Public text: hardware and role only (no hostnames, addresses or versions).
+# `name` must match the node name in the lab feed ("Node 1", "Node 2", ...).
+name: Node 1
+order: 1
+about: >-
+  A custom-built 3U rackmount server: 24-thread Xeon, 128 GB of memory, the big disk pool and a small GPU
+  for video. Holds the files and the media.
