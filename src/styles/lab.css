@@ -1,0 +1,69 @@
+/* /lab page: colours for status lights, charts and the map. Brand values (Brand Colors in the vault):
+   green #42a183, red #d5372b, pastels per theme. Everything is set by class (never style="" attributes),
+   so the Content-Security-Policy needs no 'unsafe-inline'. */
+
+.lab {
+  --lab-ok: #42a183;
+  --lab-warn: #b5a465;
+  --lab-bad: #d5372b;
+  --lab-none: #9ca3af;
+  --lab-in: #0a5098;
+  --lab-out: #cb996c;
+  --lab-track: #d1d5db;
+  --lab-land: #d1d5db;
+  --lab-dot: #d5372b;
+  --lab-media: #7ba9d8;
+  --lab-games: #a19cd7;
+  --lab-personal: #6bb69b;
+  --lab-vms: #cb996c;
+  --lab-other: #d59086;
+  --lab-free: #c3c8d0;
+}
+.dark .lab {
+  --lab-warn: #d3c48c;
+  --lab-none: #6b7280;
+  --lab-in: #6599ce;
+  --lab-out: #e8ba92;
+  --lab-track: #4b5563;
+  --lab-land: #4b5563;
+  --lab-dot: #f1b2a8;
+  --lab-media: #a0c8f4;
+  --lab-games: #c1bdf3;
+  --lab-personal: #93d4bc;
+  --lab-vms: #e8ba92;
+  --lab-other: #f1b2a8;
+  --lab-free: #374151;
+}
+
+/* status: lights (SVG fill) and values (text colour) */
+.lab .lab-s0 { fill: var(--lab-ok); color: var(--lab-ok); }
+.lab .lab-s1 { fill: var(--lab-warn); color: var(--lab-warn); }
+.lab .lab-s2 { fill: var(--lab-bad); color: var(--lab-bad); }
+.lab .lab-sx { fill: var(--lab-none); }
+.lab .lab-light-glow { opacity: 0.25; }
+
+/* meters (SVG bars) */
+.lab .lab-track { fill: var(--lab-track); }
+
+/* 24 h internet chart */
+.lab .lab-line-in { stroke: var(--lab-in); fill: none; stroke-width: 2; }
+.lab .lab-area-in { fill: var(--lab-in); opacity: 0.15; }
+.lab .lab-line-out { stroke: var(--lab-out); fill: none; stroke-width: 2; }
+.lab .lab-key-in { fill: var(--lab-in); }
+.lab .lab-key-out { fill: var(--lab-out); }
+
+/* storage donuts: fill for the legend squares, stroke for the ring slices */
+.lab .lab-c-media { fill: var(--lab-media); stroke: var(--lab-media); }
+.lab .lab-c-games { fill: var(--lab-games); stroke: var(--lab-games); }
+.lab .lab-c-personal { fill: var(--lab-personal); stroke: var(--lab-personal); }
+.lab .lab-c-vms { fill: var(--lab-vms); stroke: var(--lab-vms); }
+.lab .lab-c-other { fill: var(--lab-other); stroke: var(--lab-other); }
+.lab .lab-c-free { fill: var(--lab-free); stroke: var(--lab-free); }
+.lab .lab-donut circle { fill: none; stroke-width: 7; }
+
+/* map */
+.lab .lab-land { fill: var(--lab-land); }
+.lab .lab-dot { fill: var(--lab-dot); fill-opacity: 0.55; stroke: var(--lab-dot); stroke-width: 1; }
+
+/* the page is updated live: numbers keep their width so tiles don't jump */
+.lab [data-k] { font-variant-numeric: tabular-nums; }

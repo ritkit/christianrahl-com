@@ -1,0 +1,49 @@
+---
+// /lab: public, live status of the home lab. Static page; src/scripts/lab.ts fills it from /lab/data.json, which the
+// lab uploads every 30 s. Summary numbers only: no addresses, hostnames, names, titles or folder names.
+import BaseHead from "@components/BaseHead.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import LabServices from "@components/lab/LabServices.astro";
+import LabInternet from "@components/lab/LabInternet.astro";
+import LabPower from "@components/lab/LabPower.astro";
+import LabHosting from "@components/lab/LabHosting.astro";
+import LabSecurity from "@components/lab/LabSecurity.astro";
+import "@styles/lab.css";
+
+const title = "Home Lab";
+const description = "Live status of my home lab: services, internet, power, servers and security, updated every 30 seconds.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`${title} | Christian Rahl`} description={description} />
+  </head>
+  <body>
+    <Header />
+    <main class="lab px-2 w-full py-2">
+      <h1 class="text-2xl md:text-3xl">{title}</h1>
+      <p class="mt-2 text-base text-justify">
+        I run a small lab at home: three servers in a cluster that host media, remote access and monitoring for
+        family and friends. This page shows how it's doing right now, straight from the lab's own monitoring.
+      </p>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mt-2" data-updated aria-live="polite">Waiting for the lab…</p>
+      <p class="hidden mt-3 rounded-lg border border-gray-400 dark:border-gray-500 p-3 text-sm" data-banner role="status"></p>
+
+      <LabServices />
+      <LabInternet />
+      <LabPower />
+      <LabHosting />
+      <LabSecurity />
+
+      <p class="text-xs text-gray-600 dark:text-gray-400 mt-8">
+        Lab-wide totals only: no addresses, no names, and countries rather than cities. Updated every 30 seconds.
+      </p>
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/lab.ts";
+    </script>
+  </body>
+</html>
