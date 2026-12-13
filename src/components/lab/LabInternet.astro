@@ -1,0 +1,23 @@
+---
+import LabSection from "./LabSection.astro";
+import LabTile from "./LabTile.astro";
+---
+
+<LabSection id="internet" title="Internet" caption="The lab's connection to the outside world.">
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+    <LabTile label="Connection" k="net.up" />
+    <LabTile label="Latency" k="net.rtt" />
+    <LabTile label="Packet loss" k="net.loss" />
+    <LabTile label="Outages (24 h)" k="net.outages" />
+    <LabTile label="Download" k="net.down" />
+    <LabTile label="Upload" k="net.upl" />
+  </div>
+  <figure class="mt-3 rounded-lg border border-gray-300 dark:border-gray-600 p-3">
+    <figcaption class="text-xs uppercase tracking-wide text-gray-600 dark:text-gray-400 flex flex-wrap gap-x-4">
+      <span>Traffic, last 24 h</span>
+      <span class="flex items-center gap-1"><svg viewBox="0 0 10 10" class="w-3 h-3" aria-hidden="true"><rect width="10" height="10" rx="2" class="lab-key-in"></rect></svg>Download</span>
+      <span class="flex items-center gap-1"><svg viewBox="0 0 10 10" class="w-3 h-3" aria-hidden="true"><rect width="10" height="10" rx="2" class="lab-key-out"></rect></svg>Upload</span>
+    </figcaption>
+    <svg viewBox="0 0 600 170" class="w-full h-auto mt-2" role="img" aria-label="Download and upload over the last 24 hours" data-chart></svg>
+  </figure>
+</LabSection>

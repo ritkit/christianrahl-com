@@ -1,0 +1,31 @@
+---
+// Hosting environment: one card per node from the `labnodes` content collection (name + description, built
+// statically). lab.ts fills each card's [data-node-live] slot with CPU + memory meters and the storage donut.
+// A node in the feed without an entry here still gets a card (added by lab.ts).
+import { getCollection } from "astro:content";
+import LabSection from "./LabSection.astro";
+import { CATEGORIES } from "../../scripts/lab/types";
+import { categoryClass } from "../../scripts/lab/format";
+
+const nodes = (await getCollection("labnodes")).map((e) => e.data).sort((a, b) => a.order - b.order);
+---
+
+<LabSection id="hosting" title="Hosting environment" caption="Three servers in a cluster run everything above.">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" data-nodes>
+    {nodes.map((n) => (
+      <div class="rounded-lg border border-gray-300 dark:border-gray-600 p-3 flex flex-col gap-2" data-node={n.name}>
+        <h3 class="font-bold">{n.name}</h3>
+        <p class="text-xs text-gray-600 dark:text-gray-400">{n.about}</p>
+        <div class="flex flex-col gap-2 mt-auto" data-node-live></div>
+      </div>
+    ))}
+  </div>
+  <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-gray-600 dark:text-gray-400" aria-label="Storage legend">
+    {[...CATEGORIES, "Free"].map((c) => (
+      <li class="flex items-center gap-1">
+        <svg viewBox="0 0 10 10" class="w-3 h-3" aria-hidden="true"><rect width="10" height="10" rx="2" class={categoryClass(c)} /></svg>
+        {c}
+      </li>
+    ))}
+  </ul>
+</LabSection>
