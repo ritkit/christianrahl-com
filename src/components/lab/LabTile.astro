@@ -1,0 +1,15 @@
+---
+// A stat tile. lab.ts fills [data-k] with the value and [data-k="<k>.sub"] with the small line under it.
+interface Props {
+  label: string;
+  k: string;
+  sub?: string;
+}
+const { label, k, sub = "" } = Astro.props;
+---
+
+<div class="rounded-lg border border-gray-300 dark:border-gray-600 p-3 flex flex-col">
+  <p class="text-xs uppercase tracking-wide text-gray-600 dark:text-gray-400">{label}</p>
+  <p class="text-xl font-bold mt-1" data-k={k}>–</p>
+  <p class="text-xs text-gray-600 dark:text-gray-400 mt-auto pt-1" data-k={`${k}.sub`}>{sub}</p>
+</div>

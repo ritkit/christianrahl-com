@@ -1,0 +1,17 @@
+---
+// One /lab section: heading, short caption, content.
+interface Props {
+  id: string;
+  title: string;
+  caption?: string;
+}
+const { id, title, caption } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="mt-8 first:mt-2">
+  <h2 id={`${id}-title`} class="text-xl md:text-2xl font-bold">{title}</h2>
+  {caption && <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">{caption}</p>}
+  <div class="mt-3">
+    <slot />
+  </div>
+</section>
