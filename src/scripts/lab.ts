@@ -87,9 +87,10 @@ function internet(f: LabFeed) {
   set("net.up", n.up == null ? "–" : n.up ? "Up" : "Down", n.up == null ? null : n.up ? 0 : 2);
   set("net.rtt", n.rtt_ms == null ? "–" : `${num(n.rtt_ms, 1)} ms`, level(n.rtt_ms, 50, 150), n.jitter_ms == null ? "" : `jitter ${num(n.jitter_ms, 1)} ms`);
   set("net.loss", n.loss_pct == null ? "–" : `${num(n.loss_pct, 1)} %`, level(n.loss_pct, 1, 5));
-  set("net.speed", n.down_mbps == null ? "–" : `${num(n.down_mbps)} Mbps`, null, n.up_mbps == null ? "" : `download; ${num(n.up_mbps)} Mbps upload`);
-  set("net.now", n.in_mbps == null ? "–" : `${num(n.in_mbps, 1)} Mbps`, null,
-    `${n.out_mbps == null ? "" : `download; ${num(n.out_mbps, 1)} Mbps upload`}${n.in_p95_24h == null ? "" : `. Busy hours: ${num(n.in_p95_24h)} Mbps`}`);
+  // utilization = share of the line's tested speed in use; yellow from 70 %, red from 90 %
+  const use = (util: number | null) => (util == null ? "" : `${pct(util)} of the line in use`);
+  set("net.down", n.in_mbps == null ? "–" : `${num(n.in_mbps, 1)} Mbps`, level(n.down_util, 0.7, 0.9), use(n.down_util));
+  set("net.upl", n.out_mbps == null ? "–" : `${num(n.out_mbps, 1)} Mbps`, level(n.up_util, 0.7, 0.9), use(n.up_util));
   set("net.outages", num(n.outages_24h), level(n.outages_24h, 1, 5));
   chart(n.series.in, n.series.out);
 }

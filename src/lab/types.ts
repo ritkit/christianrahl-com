@@ -17,15 +17,13 @@ export interface LabFeed {
     rtt_ms: number | null;
     jitter_ms: number | null;
     loss_pct: number | null;
-    /** Last speed test, Mbps */
-    down_mbps: number | null;
-    up_mbps: number | null;
     /** Traffic right now, Mbps */
     in_mbps: number | null;
     out_mbps: number | null;
-    /** 95th percentile download over 24 h, Mbps */
-    in_p95_24h: number | null;
-    /** Moments with packet loss over 24 h */
+    /** Share of the line's tested speed in use right now, 0..1 */
+    down_util: number | null;
+    up_util: number | null;
+    /** 2-minute windows with over 50 % packet loss, last 24 h */
     outages_24h: number | null;
     /** 24 h of [unix seconds, Mbps], 10 min steps */
     series: { in: [number, number][]; out: [number, number][] };
