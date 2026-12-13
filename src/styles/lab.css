@@ -58,8 +58,14 @@
 .lab .lab-c-free { fill: var(--lab-free); stroke: var(--lab-free); }
 .lab .lab-donut circle { fill: none; stroke-width: 7; }
 
-/* map */
-.lab .lab-land { fill: var(--lab-land); }
+/* map: /lab/world.svg is a mask, so the land takes the theme colour; 1000 x 440 = MAP_W x MAP_H */
+.lab .lab-map { aspect-ratio: 1000 / 440; }
+/* the land layer only: the dots are a sibling SVG on top, so the mask doesn't clip them */
+.lab .lab-world {
+  background-color: var(--lab-land);
+  -webkit-mask: url("/lab/world.svg") center / 100% 100% no-repeat;
+  mask: url("/lab/world.svg") center / 100% 100% no-repeat;
+}
 .lab .lab-dot { fill: var(--lab-dot); fill-opacity: 0.55; stroke: var(--lab-dot); stroke-width: 1; }
 
 /* the page is updated live: numbers keep their width so tiles don't jump */

@@ -1,10 +1,9 @@
 // /lab page: loads the public home-lab feed (/lab/data.json, uploaded by the lab every 30 s) and fills the page.
 // Bundled by Astro (served from /_astro/, allowed by the CSP's script-src 'self'). Builds SVG with
 // createElementNS and class/geometry attributes only: never style="" (the CSP has no 'unsafe-inline').
-import type { LabFeed, Status } from "../lab/types";
-import { ago, bytes, categoryClass, duration, level, num, pct } from "../lab/format";
-import { project } from "../lab/world-constants";
-import { NODE_ABOUT } from "../lab/nodes";
+import type { LabFeed, Status } from "./lab/types";
+import { ago, bytes, categoryClass, duration, level, num, pct } from "./lab/format";
+import { equalEarth } from "./lab/world-constants";
 
 const FEED = "/lab/data.json";
 const RELOAD_MS = 30_000;
@@ -187,24 +186,30 @@ function donut(groups: { name: string; bytes: number }[], free: number | null): 
 function hosting(f: LabFeed) {
   const box = $("[data-nodes]");
   if (!box) return;
-  box.replaceChildren(
-    ...f.hosting.nodes.map((n) => {
-      const card = document.createElement("div");
+  for (const n of f.hosting.nodes) {
+    // cards come from the labnodes collection (LabHosting.astro); a node without an entry gets a plain card
+    let card = box.querySelector(`[data-node="${CSS.escape(n.name)}"]`);
+    if (!card) {
+      card = document.createElement("div");
       card.className = "rounded-lg border border-gray-300 dark:border-gray-600 p-3 flex flex-col gap-2";
+      card.setAttribute("data-node", n.name);
       const h = document.createElement("h3");
       h.className = "font-bold";
       h.textContent = n.name;
-      const about = document.createElement("p");
-      about.className = "text-xs text-gray-600 dark:text-gray-400";
-      about.textContent = NODE_ABOUT[n.name] ?? "";
-      const used = n.storage.groups.reduce((s, g) => s + g.bytes, 0);
-      const cap = document.createElement("p");
-      cap.className = "text-xs text-center text-gray-600 dark:text-gray-400";
-      cap.textContent = n.storage.free_bytes == null && !used ? "No storage data" : `${bytes(used)} used · ${bytes(n.storage.free_bytes)} free`;
-      card.append(h, about, meter("CPU", n.cpu), meter("Memory", n.mem), donut(n.storage.groups, n.storage.free_bytes), cap);
-      return card;
-    }),
-  );
+      const live = document.createElement("div");
+      live.className = "flex flex-col gap-2 mt-auto";
+      live.setAttribute("data-node-live", "");
+      card.append(h, live);
+      box.append(card);
+    }
+    const live = card.querySelector("[data-node-live]");
+    if (!live) continue;
+    const used = n.storage.groups.reduce((s, g) => s + g.bytes, 0);
+    const cap = document.createElement("p");
+    cap.className = "text-xs text-center text-gray-600 dark:text-gray-400";
+    cap.textContent = n.storage.free_bytes == null && !used ? "No storage data" : `${bytes(used)} used · ${bytes(n.storage.free_bytes)} free`;
+    live.replaceChildren(meter("CPU", n.cpu), meter("Memory", n.mem), donut(n.storage.groups, n.storage.free_bytes), cap);
+  }
 }
 
 function rankList(sel: string, rows: { label: string; n: number }[]) {
@@ -237,11 +242,13 @@ function security(f: LabFeed) {
   set("sec.blocked", num(s.blocked_24h));
   set("sec.sources", num(s.sources_24h), null, "different addresses");
   const g = $("[data-dots]");
-  if (g) {
+  const map = $("[data-map]") as SVGSVGElement | null;
+  if (g && map) {
+    const k = Number(map.dataset.k), tx = Number(map.dataset.tx), ty = Number(map.dataset.ty);
     const max = Math.max(1, ...s.countries.map((c) => c.n));
     g.replaceChildren(
       ...[...s.countries].sort((a, b) => b.n - a.n).map((c) => {
-        const [cx, cy] = project(c.lon, c.lat);
+        const [cx, cy] = equalEarth(c.lon, c.lat, k, tx, ty);
         const dot = sv("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (3 + 13 * Math.sqrt(c.n / max)).toFixed(1), class: "lab-dot" });
         const t = sv("title");
         t.textContent = `${c.name}: ${num(c.n)}`;
@@ -283,7 +290,7 @@ function render() {
 }
 
 async function sample(): Promise<LabFeed> {
-  const s = (await import("../lab/sample.json")).default as unknown as LabFeed;
+  const s = (await import("../content/lab-sample.json")).default as unknown as LabFeed;
   return { ...s, generated: Math.floor(Date.now() / 1000) - 12 };
 }
 

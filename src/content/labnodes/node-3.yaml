@@ -1,0 +1,5 @@
+name: Node 3
+order: 3
+about: >-
+  Node 2's Lenovo twin. Runs monitoring, logs, remote desktop and the Wi-Fi controller, and takes over
+  networking if Node 2 goes down.
