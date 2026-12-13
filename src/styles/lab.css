@@ -13,7 +13,6 @@
   --lab-land: #d1d5db;
   --lab-dot: #d5372b;
   --lab-media: #7ba9d8;
-  --lab-games: #a19cd7;
   --lab-personal: #6bb69b;
   --lab-vms: #cb996c;
   --lab-other: #d59086;
@@ -28,7 +27,6 @@
   --lab-land: #4b5563;
   --lab-dot: #f1b2a8;
   --lab-media: #a0c8f4;
-  --lab-games: #c1bdf3;
   --lab-personal: #93d4bc;
   --lab-vms: #e8ba92;
   --lab-other: #f1b2a8;
@@ -54,7 +52,6 @@
 
 /* storage donuts: fill for the legend squares, stroke for the ring slices */
 .lab .lab-c-media { fill: var(--lab-media); stroke: var(--lab-media); }
-.lab .lab-c-games { fill: var(--lab-games); stroke: var(--lab-games); }
 .lab .lab-c-personal { fill: var(--lab-personal); stroke: var(--lab-personal); }
 .lab .lab-c-vms { fill: var(--lab-vms); stroke: var(--lab-vms); }
 .lab .lab-c-other { fill: var(--lab-other); stroke: var(--lab-other); }
