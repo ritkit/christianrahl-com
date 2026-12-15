@@ -57,6 +57,8 @@
   @apply mt-0;
   @apply mb-4;
   @apply text-justify;
+  /* Hyphenate so justified lines don't open wide gaps, mostly in narrow columns beside photos */
+  @apply hyphens-auto;
 }
 
 /* Blockquotes */
